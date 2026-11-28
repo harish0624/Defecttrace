@@ -19,7 +19,7 @@ from src.report_8d import build_8d_report
 from src.benchmark import run_benchmark, load_saved as load_saved_benchmark
 from src.theme import inject_css, brand_html, hero_html, timeline_html, confidence_html, pill
 
-st.set_page_config(page_title="DefectTrace AI", page_icon="🔎", layout="wide")
+st.set_page_config(page_title="DefectTrace AI", page_icon="🔎", layout="wide", initial_sidebar_state="expanded")
 inject_css()
 
 # Streamlit renamed use_container_width -> width="stretch"; support both old and new versions.
