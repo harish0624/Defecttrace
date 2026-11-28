@@ -10,8 +10,11 @@ import streamlit as st
 CSS = """
 html,body,[class*="css"]{font-family:Inter,'Segoe UI',system-ui,-apple-system,sans-serif}
 .block-container{padding-top:1.2rem;padding-bottom:3rem;max-width:1320px}
-header[data-testid="stHeader"]{background:transparent}
-[data-testid="stToolbar"],[data-testid="stAppDeployButton"],#MainMenu,footer{display:none !important}
+footer{display:none !important}
+[data-testid="stExpandSidebarButton"],[data-testid="stSidebarCollapsedControl"]{background:linear-gradient(180deg,#8b6bff,#6d4aff);border-radius:12px;box-shadow:0 6px 18px rgba(109,74,255,.45)}
+[data-testid="stExpandSidebarButton"] *,[data-testid="stSidebarCollapsedControl"] *{color:#fff !important;fill:#fff !important}
+/* keep the sidebar open on desktop screens (delete the next 3 lines to allow collapsing it) */
+@media (min-width:992px){[data-testid="stSidebarCollapseButton"],[data-testid="stSidebarCollapseButton"] button{display:none !important}}
 h1,h2,h3,h4,h5{color:#1e1b4b;letter-spacing:-.01em}
 [data-testid="stSidebar"]{border-right:1px solid #ebe8fb}
 [data-testid="stSidebar"] .block-container{padding-top:1rem}
