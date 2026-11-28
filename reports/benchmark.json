@@ -1,0 +1,201 @@
+{
+ "seeds": [
+  42,
+  1,
+  2,
+  3,
+  4
+ ],
+ "trials": [
+  {
+   "seed": 42,
+   "scenario": "L2 bridging (stencil + pressure)",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 90,
+   "engine": "rule-based fallback",
+   "seconds": 0.2
+  },
+  {
+   "seed": 42,
+   "scenario": "Bad capacitor batch B-009",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 86,
+   "engine": "rule-based fallback",
+   "seconds": 0.3
+  },
+  {
+   "seed": 42,
+   "scenario": "L3 reflow heater degradation",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 74,
+   "engine": "rule-based fallback",
+   "seconds": 0.4
+  },
+  {
+   "seed": 1,
+   "scenario": "L2 bridging (stencil + pressure)",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 83,
+   "engine": "rule-based fallback",
+   "seconds": 0.3
+  },
+  {
+   "seed": 1,
+   "scenario": "Bad capacitor batch B-009",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 88,
+   "engine": "rule-based fallback",
+   "seconds": 0.3
+  },
+  {
+   "seed": 1,
+   "scenario": "L3 reflow heater degradation",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 69,
+   "engine": "rule-based fallback",
+   "seconds": 0.4
+  },
+  {
+   "seed": 2,
+   "scenario": "L2 bridging (stencil + pressure)",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 81,
+   "engine": "rule-based fallback",
+   "seconds": 0.3
+  },
+  {
+   "seed": 2,
+   "scenario": "Bad capacitor batch B-009",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 89,
+   "engine": "rule-based fallback",
+   "seconds": 0.4
+  },
+  {
+   "seed": 2,
+   "scenario": "L3 reflow heater degradation",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 78,
+   "engine": "rule-based fallback",
+   "seconds": 0.5
+  },
+  {
+   "seed": 3,
+   "scenario": "L2 bridging (stencil + pressure)",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 79,
+   "engine": "rule-based fallback",
+   "seconds": 0.3
+  },
+  {
+   "seed": 3,
+   "scenario": "Bad capacitor batch B-009",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 90,
+   "engine": "rule-based fallback",
+   "seconds": 0.3
+  },
+  {
+   "seed": 3,
+   "scenario": "L3 reflow heater degradation",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 71,
+   "engine": "rule-based fallback",
+   "seconds": 0.4
+  },
+  {
+   "seed": 4,
+   "scenario": "L2 bridging (stencil + pressure)",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 82,
+   "engine": "rule-based fallback",
+   "seconds": 0.3
+  },
+  {
+   "seed": 4,
+   "scenario": "Bad capacitor batch B-009",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 86,
+   "engine": "rule-based fallback",
+   "seconds": 0.4
+  },
+  {
+   "seed": 4,
+   "scenario": "L3 reflow heater degradation",
+   "detected": true,
+   "root_cause_found": true,
+   "red_herrings_rejected": true,
+   "fix_verified": true,
+   "capa_complete": true,
+   "top_confidence": 85,
+   "engine": "rule-based fallback",
+   "seconds": 0.5
+  }
+ ],
+ "n": 15,
+ "summary": {
+  "detected": 15,
+  "root_cause_found": 15,
+  "red_herrings_rejected": 15,
+  "fix_verified": 15,
+  "capa_complete": 15
+ },
+ "use_llm": false,
+ "generated": "2026-11-28T02:11:41.067077"
+}

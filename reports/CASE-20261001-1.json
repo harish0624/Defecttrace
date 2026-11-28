@@ -1,0 +1,359 @@
+{
+ "status": "OK",
+ "case": {
+  "defect_type": "SOLDER_BRIDGING",
+  "affected_lines": [
+   "L2"
+  ],
+  "scope_line": "L2",
+  "per_line": [
+   {
+    "line": "L2",
+    "defects": 18,
+    "boards": 576,
+    "rate": 0.0312,
+    "excess_defects": 12.2
+   }
+  ],
+  "severity": 12.2,
+  "as_of": "2026-10-01T00:00:00",
+  "window_days": 3,
+  "target_rate": 0.01,
+  "case_id": "CASE-20261001-1",
+  "priority": 1
+ },
+ "other_open_cases": [],
+ "evidence_pack": {
+  "case_id": "CASE-20261001-1",
+  "defect_type": "SOLDER_BRIDGING",
+  "scope": "L2",
+  "affected_lines": [
+   "L2"
+  ],
+  "window": {
+   "start": "2026-09-17T00:00:00",
+   "end": "2026-10-01T00:00:00"
+  },
+  "boards_in_window": 2688,
+  "target_rate": 0.01,
+  "defects_of_type_in_window": 92,
+  "recent_rate_by_line": {
+   "L2": 0.0312
+  },
+  "daily_rate_trend": [
+   [
+    "2026-09-17",
+    0.0312
+   ],
+   [
+    "2026-09-18",
+    0.0469
+   ],
+   [
+    "2026-09-19",
+    0.0
+   ],
+   [
+    "2026-09-20",
+    0.099
+   ],
+   [
+    "2026-09-21",
+    0.0
+   ],
+   [
+    "2026-09-22",
+    0.026
+   ],
+   [
+    "2026-09-23",
+    0.0521
+   ],
+   [
+    "2026-09-24",
+    0.0104
+   ],
+   [
+    "2026-09-25",
+    0.0885
+   ],
+   [
+    "2026-09-26",
+    0.0
+   ],
+   [
+    "2026-09-27",
+    0.0312
+   ],
+   [
+    "2026-09-28",
+    0.0208
+   ],
+   [
+    "2026-09-29",
+    0.0
+   ],
+   [
+    "2026-09-30",
+    0.0729
+   ]
+  ],
+  "suspect_factors": [
+   {
+    "rank": 1,
+    "factor": "stencil_age_hrs",
+    "condition": "stencil_age_hrs >= 31.500",
+    "boards_in_group": 1344,
+    "defects_in_group": 90,
+    "defect_rate_in_group": 0.067,
+    "defect_rate_elsewhere": 0.0015,
+    "relative_risk": 42.23,
+    "p_value": 2.71e-20,
+    "robustness": "robust",
+    "confounder_checks": [
+     {
+      "controlled_for": "shift",
+      "verdict": "survives",
+      "median_rel_risk": 41.1,
+      "strata_used": 3
+     },
+     {
+      "controlled_for": "supplier_id",
+      "verdict": "survives",
+      "median_rel_risk": 306.23,
+      "strata_used": 4
+     },
+     {
+      "controlled_for": "squeegee_pressure_kgf >= 6.958",
+      "verdict": "survives",
+      "median_rel_risk": 13.11,
+      "strata_used": 2
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "factor": "squeegee_pressure_kgf",
+    "condition": "squeegee_pressure_kgf >= 6.958",
+    "boards_in_group": 1344,
+    "defects_in_group": 89,
+    "defect_rate_in_group": 0.0662,
+    "defect_rate_elsewhere": 0.0022,
+    "relative_risk": 28.44,
+    "p_value": 1.92e-19,
+    "robustness": "robust",
+    "confounder_checks": [
+     {
+      "controlled_for": "shift",
+      "verdict": "survives",
+      "median_rel_risk": 41.1,
+      "strata_used": 3
+     },
+     {
+      "controlled_for": "supplier_id",
+      "verdict": "survives",
+      "median_rel_risk": 27.15,
+      "strata_used": 4
+     },
+     {
+      "controlled_for": "stencil_age_hrs >= 31.500",
+      "verdict": "survives",
+      "median_rel_risk": 6.6,
+      "strata_used": 2
+     }
+    ]
+   }
+  ]
+ },
+ "similar_past_cases": [
+  {
+   "case_id": "PC-001",
+   "date": "2026-03-12",
+   "line": "L1",
+   "root_cause": "Worn stencil apertures beyond 40h use with elevated squeegee pressure",
+   "capa_taken": "Replace stencil every 24h; recalibrate squeegee pressure to 6.0 kgf",
+   "outcome": "Effective: bridging rate fell 82% in 7 days",
+   "match_score": 6,
+   "matched_terms": [
+    "squeegee",
+    "stencil"
+   ]
+  },
+  {
+   "case_id": "PC-006",
+   "date": "2026-06-30",
+   "line": "L2",
+   "root_cause": "Solder paste viscosity change after exceeding open-jar time",
+   "capa_taken": "Enforce paste open-time limit, retrain operators",
+   "outcome": "Partially effective",
+   "match_score": 5,
+   "matched_terms": [
+    "paste"
+   ]
+  }
+ ],
+ "hypotheses": {
+  "summary": "Line L2 experienced an elevated solder bridging rate of 0.0312 over the observation window, driven primarily by extended stencil usage beyond 31.500 hours combined with high squeegee pressure. The root cause is worn stencil apertures and excessive pressure leading to paste smearing and bridging.",
+  "hypotheses": [
+   {
+    "title": "Extended Stencil Age and High Squeegee Pressure",
+    "root_cause": "Worn stencil apertures from usage >= 31.500 hours coupled with elevated squeegee pressure >= 6.958 kgf causing solder paste volume excess and bridging.",
+    "supporting_factors": [
+     "stencil_age_hrs >= 31.500",
+     "squeegee_pressure_kgf >= 6.958"
+    ],
+    "confidence": 90,
+    "confidence_evidence": 90,
+    "confidence_llm": 92,
+    "confidence_breakdown": [
+     {
+      "name": "Effect size",
+      "points": 17.8,
+      "max": 20,
+      "note": "defect rate 42x higher than elsewhere"
+     },
+     {
+      "name": "Statistical strength",
+      "points": 9.8,
+      "max": 15,
+      "note": "p-value 2.7e-20"
+     },
+     {
+      "name": "Sample support",
+      "points": 7.8,
+      "max": 10,
+      "note": "90 defects in the suspect group"
+     },
+     {
+      "name": "Robustness",
+      "points": 20.0,
+      "max": 20,
+      "note": "survived 6 of 6 confounder checks"
+     },
+     {
+      "name": "Coverage",
+      "points": 24.5,
+      "max": 25,
+      "note": "explains 98% of the 92 defects of this type"
+     },
+     {
+      "name": "Corroboration",
+      "points": 10.0,
+      "max": 10,
+      "note": "independent factors agree; similar past case with the same mechanism"
+     }
+    ],
+    "coverage": 0.978,
+    "confidence_reasoning": "Both factors are robust, survive multiple confounder checks, and show extremely high relative risks with low p-values.",
+    "evidence": [
+     "stencil_age_hrs >= 31.500 shows 90 defects in 1344 boards with a relative risk of 42.23 and p-value of 2.71e-20.",
+     "squeegee_pressure_kgf >= 6.958 shows 89 defects in 1344 boards with a relative risk of 28.44 and p-value of 1.92e-19."
+    ],
+    "evidence_table": [
+     {
+      "condition": "stencil_age_hrs >= 31.500",
+      "boards": 1344,
+      "defects": 90,
+      "rate_in_group": 0.067,
+      "rate_elsewhere": 0.0015,
+      "relative_risk": 42.23,
+      "p_value": 2.71e-20,
+      "robustness": "robust"
+     },
+     {
+      "condition": "squeegee_pressure_kgf >= 6.958",
+      "boards": 1344,
+      "defects": 89,
+      "rate_in_group": 0.0662,
+      "rate_elsewhere": 0.0022,
+      "relative_risk": 28.44,
+      "p_value": 1.92e-19,
+      "robustness": "robust"
+     }
+    ],
+    "validation_step": "Inspect stencil aperture wear under a microscope and verify squeegee down-stop pressure calibration on line L2.",
+    "similar_past_case": "PC-001",
+    "rank": 1
+   }
+  ],
+  "ruled_out": [],
+  "needs_human_review": false
+ },
+ "capa": {
+  "plan_summary": "Contain and correct SMT line L2 solder bridging by replacing worn stencils and recalibrating squeegee pressure.",
+  "actions": [
+   {
+    "ticket_id": "PRD-1002",
+    "type": "containment",
+    "description": "Halt line L2 immediately, inspect current stencil aperture wear under a microscope, and replace any stencil exceeding 31.500 hours of usage.",
+    "owner_team": "Production",
+    "system": "MES change request",
+    "priority": "P1",
+    "rationale": "Evidence indicates stencil_age_hrs >= 31.500 strongly correlates with solder bridging defects on line L2.",
+    "notify_message": "Halt line L2 immediately and replace worn stencils exceeding usage limits to stop bridging defects.",
+    "status": "PENDING_APPROVAL"
+   },
+   {
+    "ticket_id": "MNT-1002",
+    "type": "corrective",
+    "description": "Recalibrate the squeegee down-stop pressure on line L2 to be strictly below 6.958 kgf, following the successful threshold from past case PC-001.",
+    "owner_team": "Maintenance",
+    "system": "CMMS work order",
+    "priority": "P1",
+    "rationale": "Squeegee pressure >= 6.958 kgf is directly tied to solder paste volume excess and bridging.",
+    "notify_message": "Recalibrate squeegee pressure on line L2 to below 6.958 kgf immediately.",
+    "status": "PENDING_APPROVAL"
+   },
+   {
+    "ticket_id": "QMS-1002",
+    "type": "preventive",
+    "description": "Establish a strict preventive replacement schedule for stencils at 24 hours of usage and implement mandatory pre-run squeegee pressure checks on line L2, reusing the effective CAPA from past case PC-001.",
+    "owner_team": "Quality",
+    "system": "QMS non-conformance (NCR/8D)",
+    "priority": "P2",
+    "rationale": "Past case PC-001 proved that replacing stencils early and resetting pressure permanently reduces bridging recurrence.",
+    "notify_message": "Implement the new 24-hour stencil replacement and pressure verification SOP for line L2.",
+    "status": "PENDING_APPROVAL"
+   }
+  ],
+  "success_metric": {
+   "defect_type": "SOLDER_BRIDGING",
+   "scope": "L2",
+   "target_rate": 0.01,
+   "check_after_days": 7
+  },
+  "requires_human_approval": true
+ },
+ "engines": {
+  "hypothesis": "gemini-flash-lite-latest",
+  "capa": "gemini-flash-lite-latest"
+ },
+ "guardrail_issues": [],
+ "trace": [
+  {
+   "agent": "Triage",
+   "seconds": 0.01,
+   "result": "1 case(s) opened: SOLDER_BRIDGING@L2"
+  },
+  {
+   "agent": "Evidence",
+   "seconds": 0.4,
+   "result": "2 suspects ranked; 2 robust, 0 confounded"
+  },
+  {
+   "agent": "Memory",
+   "seconds": 0.0,
+   "result": "2 similar past case(s): PC-001, PC-006"
+  },
+  {
+   "agent": "Hypothesis",
+   "seconds": 9.25,
+   "result": "1 hypothesis(es); top confidence 90 [gemini-flash-lite-latest]"
+  },
+  {
+   "agent": "CAPA",
+   "seconds": 3.68,
+   "result": "3 action(s) drafted, all pending approval [gemini-flash-lite-latest]"
+  }
+ ]
+}

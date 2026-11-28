@@ -1,0 +1,4 @@
+capa_id,date,line,action,owner_team
+CAPA-101,2026-10-11,ALL,Quarantine batch B-009 and raise supplier S3 corrective request,Procurement/Quality
+CAPA-102,2026-10-16,L2,Reduce stencil change interval to 24h and recalibrate squeegee pressure to 6.0 kgf,Production/Maintenance
+CAPA-103,2026-10-21,L3,Replace reflow zone-4 heater element,Maintenance

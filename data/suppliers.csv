@@ -1,0 +1,6 @@
+supplier_id,name,country,historical_ppm,on_time_rate
+S1,Nexus Components,Malaysia,120,0.97
+S2,Orion Passives,Taiwan,150,0.95
+S3,Kestrel Electronics,China,210,0.91
+S4,Auralink Micro,Japan,90,0.98
+S5,Vantage Parts,India,180,0.93

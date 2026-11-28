@@ -1,0 +1,9 @@
+case_id,date,line,defect_type,root_cause,capa_taken,outcome
+PC-001,2026-03-12,L1,SOLDER_BRIDGING,Worn stencil apertures beyond 40h use with elevated squeegee pressure,Replace stencil every 24h; recalibrate squeegee pressure to 6.0 kgf,Effective: bridging rate fell 82% in 7 days
+PC-002,2026-04-02,L3,MISSING_COMPONENT,Feeder tape jam on pick-and-place station 2,"Replace feeder, add pre-shift feeder check",Effective
+PC-003,2026-04-28,L2,COLD_SOLDER_JOINT,Reflow oven zone-3 thermocouple drift,"Recalibrate thermocouple, add weekly profile check",Effective
+PC-004,2026-05-19,L1,MISSING_COMPONENT,Capacitor batch with damaged reel packaging from supplier,"Quarantine batch, raise supplier 8D, switch to alternate batch",Effective: defect rate returned to baseline in 3 days
+PC-005,2026-06-10,L3,COMPONENT_MISALIGNMENT,Nozzle wear on placement head 3,"Replace nozzle, add nozzle inspection to PM schedule",Effective
+PC-006,2026-06-30,L2,SOLDER_BRIDGING,Solder paste viscosity change after exceeding open-jar time,"Enforce paste open-time limit, retrain operators",Partially effective
+PC-007,2026-07-22,L3,COLD_SOLDER_JOINT,Reflow heater element failure in zone 4,"Replace heater element, add zone-temperature alarm",Effective: peak temp back in spec
+PC-008,2026-08-14,L1,COMPONENT_MISALIGNMENT,Fiducial camera calibration drift,"Recalibrate vision system, add monthly calibration",Effective

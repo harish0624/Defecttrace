@@ -1,0 +1,385 @@
+{
+ "status": "OK",
+ "case": {
+  "defect_type": "MISSING_COMPONENT",
+  "affected_lines": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "scope_line": null,
+  "per_line": [
+   {
+    "line": "L1",
+    "defects": 28,
+    "boards": 576,
+    "rate": 0.0486,
+    "excess_defects": 22.2
+   },
+   {
+    "line": "L2",
+    "defects": 27,
+    "boards": 576,
+    "rate": 0.0469,
+    "excess_defects": 21.2
+   },
+   {
+    "line": "L3",
+    "defects": 44,
+    "boards": 576,
+    "rate": 0.0764,
+    "excess_defects": 38.2
+   }
+  ],
+  "severity": 81.6,
+  "as_of": "2026-10-05T00:00:00",
+  "window_days": 3,
+  "target_rate": 0.01,
+  "case_id": "CASE-20261005-1",
+  "priority": 1
+ },
+ "other_open_cases": [
+  {
+   "case_id": "CASE-20261005-2",
+   "defect_type": "SOLDER_BRIDGING",
+   "lines": [
+    "L2"
+   ]
+  }
+ ],
+ "evidence_pack": {
+  "case_id": "CASE-20261005-1",
+  "defect_type": "MISSING_COMPONENT",
+  "scope": "all lines (plant-wide)",
+  "affected_lines": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "window": {
+   "start": "2026-09-21T00:00:00",
+   "end": "2026-10-05T00:00:00"
+  },
+  "boards_in_window": 8064,
+  "target_rate": 0.01,
+  "defects_of_type_in_window": 153,
+  "recent_rate_by_line": {
+   "L1": 0.0486,
+   "L2": 0.0469,
+   "L3": 0.0764
+  },
+  "daily_rate_trend": [
+   [
+    "2026-09-21",
+    0.0035
+   ],
+   [
+    "2026-09-22",
+    0.0017
+   ],
+   [
+    "2026-09-23",
+    0.0
+   ],
+   [
+    "2026-09-24",
+    0.0052
+   ],
+   [
+    "2026-09-25",
+    0.0
+   ],
+   [
+    "2026-09-26",
+    0.0069
+   ],
+   [
+    "2026-09-27",
+    0.0069
+   ],
+   [
+    "2026-09-28",
+    0.0017
+   ],
+   [
+    "2026-09-29",
+    0.0
+   ],
+   [
+    "2026-09-30",
+    0.0017
+   ],
+   [
+    "2026-10-01",
+    0.066
+   ],
+   [
+    "2026-10-02",
+    0.059
+   ],
+   [
+    "2026-10-03",
+    0.0573
+   ],
+   [
+    "2026-10-04",
+    0.0556
+   ]
+  ],
+  "suspect_factors": [
+   {
+    "rank": 1,
+    "factor": "batch_id",
+    "condition": "batch_id == 'B-009'",
+    "boards_in_group": 1360,
+    "defects_in_group": 132,
+    "defect_rate_in_group": 0.0971,
+    "defect_rate_elsewhere": 0.0031,
+    "relative_risk": 30.06,
+    "p_value": 1.84e-117,
+    "robustness": "robust",
+    "confounder_checks": [
+     {
+      "controlled_for": "shift",
+      "verdict": "survives",
+      "median_rel_risk": 23.59,
+      "strata_used": 3
+     },
+     {
+      "controlled_for": "line",
+      "verdict": "survives",
+      "median_rel_risk": 23.13,
+      "strata_used": 3
+     },
+     {
+      "controlled_for": "supplier_id",
+      "verdict": "survives",
+      "median_rel_risk": 19.7,
+      "strata_used": 1
+     },
+     {
+      "controlled_for": "supplier_id == 'S3'",
+      "verdict": "survives",
+      "median_rel_risk": 19.7,
+      "strata_used": 1
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "factor": "supplier_id",
+    "condition": "supplier_id == 'S3'",
+    "boards_in_group": 4050,
+    "defects_in_group": 145,
+    "defect_rate_in_group": 0.0358,
+    "defect_rate_elsewhere": 0.002,
+    "relative_risk": 17.15,
+    "p_value": 2.31e-28,
+    "robustness": "likely_confounded",
+    "confounder_checks": [
+     {
+      "controlled_for": "shift",
+      "verdict": "survives",
+      "median_rel_risk": 15.63,
+      "strata_used": 3
+     },
+     {
+      "controlled_for": "line",
+      "verdict": "survives",
+      "median_rel_risk": 20.83,
+      "strata_used": 3
+     },
+     {
+      "controlled_for": "batch_id == 'B-009'",
+      "verdict": "disappears",
+      "median_rel_risk": 2.36,
+      "strata_used": 1
+     }
+    ]
+   }
+  ]
+ },
+ "similar_past_cases": [
+  {
+   "case_id": "PC-004",
+   "date": "2026-05-19",
+   "line": "L1",
+   "root_cause": "Capacitor batch with damaged reel packaging from supplier",
+   "capa_taken": "Quarantine batch, raise supplier 8D, switch to alternate batch",
+   "outcome": "Effective: defect rate returned to baseline in 3 days",
+   "match_score": 11,
+   "matched_terms": [
+    "batch",
+    "reel",
+    "supplier"
+   ]
+  },
+  {
+   "case_id": "PC-002",
+   "date": "2026-04-02",
+   "line": "L3",
+   "root_cause": "Feeder tape jam on pick-and-place station 2",
+   "capa_taken": "Replace feeder, add pre-shift feeder check",
+   "outcome": "Effective",
+   "match_score": 2,
+   "matched_terms": []
+  }
+ ],
+ "hypotheses": {
+  "summary": "A plant-wide increase in missing component defects occurred across lines L1, L2, and L3 between 2026-09-21 and 2026-10-05, resulting in 153 defects over 8064 boards. The primary root cause is defective material in batch_id == 'B-009', which exhibits a relative risk of 30.06 and survives all confounder checks.",
+  "hypotheses": [
+   {
+    "title": "Defective Component Batch B-009",
+    "root_cause": "Component packaging or tape feed issues within specific component batch B-009 causing pick-and-place failures",
+    "supporting_factors": [
+     "batch_id == 'B-009'"
+    ],
+    "confidence": 86,
+    "confidence_evidence": 86,
+    "confidence_llm": 92,
+    "confidence_breakdown": [
+     {
+      "name": "Effect size",
+      "points": 16.2,
+      "max": 20,
+      "note": "defect rate 30x higher than elsewhere"
+     },
+     {
+      "name": "Statistical strength",
+      "points": 15.0,
+      "max": 15,
+      "note": "p-value 1.8e-117"
+     },
+     {
+      "name": "Sample support",
+      "points": 8.5,
+      "max": 10,
+      "note": "132 defects in the suspect group"
+     },
+     {
+      "name": "Robustness",
+      "points": 20.0,
+      "max": 20,
+      "note": "survived 4 of 4 confounder checks"
+     },
+     {
+      "name": "Coverage",
+      "points": 21.6,
+      "max": 25,
+      "note": "explains 86% of the 153 defects of this type"
+     },
+     {
+      "name": "Corroboration",
+      "points": 5.0,
+      "max": 10,
+      "note": "single factor family; similar past case with the same mechanism"
+     }
+    ],
+    "coverage": 0.863,
+    "confidence_reasoning": "The factor 'batch_id == 'B-009'' shows an extremely high relative risk of 30.06 with a p-value of 1.84e-117 and survives control for shift, line, and supplier.",
+    "evidence": [
+     "batch_id == 'B-009' has 132 defects out of 1360 boards with a defect rate of 0.0971 compared to 0.0031 elsewhere."
+    ],
+    "evidence_table": [
+     {
+      "condition": "batch_id == 'B-009'",
+      "boards": 1360,
+      "defects": 132,
+      "rate_in_group": 0.0971,
+      "rate_elsewhere": 0.0031,
+      "relative_risk": 30.06,
+      "p_value": 1.84e-117,
+      "robustness": "robust"
+     }
+    ],
+    "validation_step": "Quarantine remaining stock of batch_id == 'B-009' and inspect component reels for physical tape damage or pocket dimension defects.",
+    "similar_past_case": "PC-004",
+    "rank": 1
+   }
+  ],
+  "ruled_out": [
+   {
+    "factor": "supplier_id == 'S3'",
+    "reason": "Marked as likely_confounded because the relative risk disappears (median relative risk drops to 2.36) when controlling for batch_id == 'B-009'."
+   }
+  ],
+  "needs_human_review": false
+ },
+ "capa": {
+  "plan_summary": "Comprehensive CAPA plan to quarantine defective component batch B-009, address supplier packaging issues, and implement incoming reel inspections.",
+  "actions": [
+   {
+    "ticket_id": "PRD-1006",
+    "type": "containment",
+    "description": "Quarantine all remaining stock of component batch B-009 across all lines and switch to alternate compliant batches.",
+    "owner_team": "Production",
+    "system": "MES change request",
+    "priority": "P1",
+    "rationale": "Evidence shows batch_id B-009 has an extreme defect rate of 0.0971, necessitating immediate stopping of usage to prevent further board failures.",
+    "notify_message": "Stop using component batch B-009 immediately and move all remaining reels to the quarantine area.",
+    "status": "PENDING_APPROVAL"
+   },
+   {
+    "ticket_id": "SCM-1006",
+    "type": "corrective",
+    "description": "Raise a formal supplier 8D report for component batch B-009 regarding damaged reel packaging and tape feed issues, referencing past case PC-004.",
+    "owner_team": "Procurement",
+    "system": "Supplier action / quarantine",
+    "priority": "P2",
+    "rationale": "As successfully executed in past case PC-004, raising a supplier 8D addresses the root cause of defective reel packaging from the vendor.",
+    "notify_message": "Raise a supplier 8D report for batch B-009 due to high pick-and-place failure rates and packaging defects.",
+    "status": "PENDING_APPROVAL"
+   },
+   {
+    "ticket_id": "QMS-1006",
+    "type": "preventive",
+    "description": "Implement enhanced incoming material inspection for component reel pocket dimensions and tape integrity prior to warehouse release.",
+    "owner_team": "Quality",
+    "system": "QMS non-conformance (NCR/8D)",
+    "priority": "P2",
+    "rationale": "To prevent recurrence of defective component batches reaching production lines, strict incoming checks must be enforced.",
+    "notify_message": "Instate mandatory incoming reel pocket dimension checks for all future component batches.",
+    "status": "PENDING_APPROVAL"
+   }
+  ],
+  "success_metric": {
+   "defect_type": "MISSING_COMPONENT",
+   "scope": "all lines",
+   "target_rate": 0.01,
+   "check_after_days": 7
+  },
+  "requires_human_approval": true
+ },
+ "engines": {
+  "hypothesis": "gemini-flash-lite-latest",
+  "capa": "gemini-flash-lite-latest"
+ },
+ "guardrail_issues": [],
+ "trace": [
+  {
+   "agent": "Triage",
+   "seconds": 0.03,
+   "result": "2 case(s) opened: MISSING_COMPONENT@L1/L2/L3, SOLDER_BRIDGING@L2"
+  },
+  {
+   "agent": "Evidence",
+   "seconds": 0.54,
+   "result": "2 suspects ranked; 1 robust, 1 confounded"
+  },
+  {
+   "agent": "Memory",
+   "seconds": 0.0,
+   "result": "2 similar past case(s): PC-004, PC-002"
+  },
+  {
+   "agent": "Hypothesis",
+   "seconds": 3.89,
+   "result": "1 hypothesis(es); top confidence 86 [gemini-flash-lite-latest]"
+  },
+  {
+   "agent": "CAPA",
+   "seconds": 3.55,
+   "result": "3 action(s) drafted, all pending approval [gemini-flash-lite-latest]"
+  }
+ ]
+}

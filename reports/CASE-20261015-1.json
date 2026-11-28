@@ -1,0 +1,493 @@
+{
+ "status": "OK",
+ "case": {
+  "defect_type": "COLD_SOLDER_JOINT",
+  "affected_lines": [
+   "L3"
+  ],
+  "scope_line": "L3",
+  "per_line": [
+   {
+    "line": "L3",
+    "defects": 23,
+    "boards": 576,
+    "rate": 0.0399,
+    "excess_defects": 17.2
+   }
+  ],
+  "severity": 17.2,
+  "as_of": "2026-10-15T00:00:00",
+  "window_days": 3,
+  "target_rate": 0.01,
+  "case_id": "CASE-20261015-1",
+  "priority": 1
+ },
+ "other_open_cases": [
+  {
+   "case_id": "CASE-20261015-2",
+   "defect_type": "SOLDER_BRIDGING",
+   "lines": [
+    "L2"
+   ]
+  }
+ ],
+ "evidence_pack": {
+  "case_id": "CASE-20261015-1",
+  "defect_type": "COLD_SOLDER_JOINT",
+  "scope": "L3",
+  "affected_lines": [
+   "L3"
+  ],
+  "window": {
+   "start": "2026-10-01T00:00:00",
+   "end": "2026-10-15T00:00:00"
+  },
+  "boards_in_window": 2688,
+  "target_rate": 0.01,
+  "defects_of_type_in_window": 44,
+  "recent_rate_by_line": {
+   "L3": 0.0399
+  },
+  "daily_rate_trend": [
+   [
+    "2026-10-01",
+    0.0104
+   ],
+   [
+    "2026-10-02",
+    0.0
+   ],
+   [
+    "2026-10-03",
+    0.0
+   ],
+   [
+    "2026-10-04",
+    0.0
+   ],
+   [
+    "2026-10-05",
+    0.0
+   ],
+   [
+    "2026-10-06",
+    0.0
+   ],
+   [
+    "2026-10-07",
+    0.0
+   ],
+   [
+    "2026-10-08",
+    0.0052
+   ],
+   [
+    "2026-10-09",
+    0.0156
+   ],
+   [
+    "2026-10-10",
+    0.026
+   ],
+   [
+    "2026-10-11",
+    0.0521
+   ],
+   [
+    "2026-10-12",
+    0.0365
+   ],
+   [
+    "2026-10-13",
+    0.0312
+   ],
+   [
+    "2026-10-14",
+    0.0521
+   ]
+  ],
+  "suspect_factors": [
+   {
+    "rank": 1,
+    "factor": "reflow_zone4_temp_c",
+    "condition": "reflow_zone4_temp_c <= 226.765",
+    "boards_in_group": 1344,
+    "defects_in_group": 42,
+    "defect_rate_in_group": 0.0312,
+    "defect_rate_elsewhere": 0.0015,
+    "relative_risk": 19.74,
+    "p_value": 3.06e-09,
+    "robustness": "robust",
+    "confounder_checks": [
+     {
+      "controlled_for": "shift",
+      "verdict": "survives",
+      "median_rel_risk": 17.66,
+      "strata_used": 3
+     },
+     {
+      "controlled_for": "supplier_id",
+      "verdict": "survives",
+      "median_rel_risk": 165.0,
+      "strata_used": 2
+     },
+     {
+      "controlled_for": "reflow_peak_temp_c <= 242.060",
+      "verdict": "collinear_proxy",
+      "median_rel_risk": null,
+      "strata_used": 0
+     },
+     {
+      "controlled_for": "batch_id == 'B-011'",
+      "verdict": "survives",
+      "median_rel_risk": 18.22,
+      "strata_used": 1
+     },
+     {
+      "controlled_for": "supplier_id == 'S1'",
+      "verdict": "survives",
+      "median_rel_risk": 18.22,
+      "strata_used": 1
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "factor": "reflow_peak_temp_c",
+    "condition": "reflow_peak_temp_c <= 242.060",
+    "boards_in_group": 1352,
+    "defects_in_group": 41,
+    "defect_rate_in_group": 0.0303,
+    "defect_rate_elsewhere": 0.0022,
+    "relative_risk": 12.97,
+    "p_value": 2.34e-08,
+    "robustness": "robust",
+    "confounder_checks": [
+     {
+      "controlled_for": "shift",
+      "verdict": "survives",
+      "median_rel_risk": 12.98,
+      "strata_used": 3
+     },
+     {
+      "controlled_for": "supplier_id",
+      "verdict": "survives",
+      "median_rel_risk": 8.85,
+      "strata_used": 2
+     },
+     {
+      "controlled_for": "reflow_zone4_temp_c <= 226.765",
+      "verdict": "collinear_proxy",
+      "median_rel_risk": null,
+      "strata_used": 0
+     },
+     {
+      "controlled_for": "batch_id == 'B-011'",
+      "verdict": "survives",
+      "median_rel_risk": 11.74,
+      "strata_used": 1
+     },
+     {
+      "controlled_for": "supplier_id == 'S1'",
+      "verdict": "survives",
+      "median_rel_risk": 11.74,
+      "strata_used": 1
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "factor": "batch_id",
+    "condition": "batch_id == 'B-011'",
+    "boards_in_group": 477,
+    "defects_in_group": 17,
+    "defect_rate_in_group": 0.0356,
+    "defect_rate_elsewhere": 0.0122,
+    "relative_risk": 2.9,
+    "p_value": 0.000544,
+    "robustness": "likely_confounded",
+    "confounder_checks": [
+     {
+      "controlled_for": "shift",
+      "verdict": "disappears",
+      "median_rel_risk": 2.44,
+      "strata_used": 3
+     },
+     {
+      "controlled_for": "supplier_id",
+      "verdict": "insufficient_data",
+      "median_rel_risk": null,
+      "strata_used": 0
+     },
+     {
+      "controlled_for": "reflow_zone4_temp_c (5 bands)",
+      "verdict": "disappears",
+      "median_rel_risk": 0.82,
+      "strata_used": 2
+     },
+     {
+      "controlled_for": "reflow_peak_temp_c (5 bands)",
+      "verdict": "disappears",
+      "median_rel_risk": 0.78,
+      "strata_used": 2
+     },
+     {
+      "controlled_for": "supplier_id == 'S1'",
+      "verdict": "insufficient_data",
+      "median_rel_risk": null,
+      "strata_used": 0
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "factor": "supplier_id",
+    "condition": "supplier_id == 'S1'",
+    "boards_in_group": 477,
+    "defects_in_group": 17,
+    "defect_rate_in_group": 0.0356,
+    "defect_rate_elsewhere": 0.0122,
+    "relative_risk": 2.9,
+    "p_value": 0.000544,
+    "robustness": "likely_confounded",
+    "confounder_checks": [
+     {
+      "controlled_for": "shift",
+      "verdict": "disappears",
+      "median_rel_risk": 2.44,
+      "strata_used": 3
+     },
+     {
+      "controlled_for": "reflow_zone4_temp_c (5 bands)",
+      "verdict": "disappears",
+      "median_rel_risk": 0.82,
+      "strata_used": 2
+     },
+     {
+      "controlled_for": "reflow_peak_temp_c (5 bands)",
+      "verdict": "disappears",
+      "median_rel_risk": 0.78,
+      "strata_used": 2
+     },
+     {
+      "controlled_for": "batch_id == 'B-011'",
+      "verdict": "insufficient_data",
+      "median_rel_risk": null,
+      "strata_used": 0
+     }
+    ]
+   }
+  ]
+ },
+ "similar_past_cases": [
+  {
+   "case_id": "PC-007",
+   "date": "2026-07-22",
+   "line": "L3",
+   "root_cause": "Reflow heater element failure in zone 4",
+   "capa_taken": "Replace heater element, add zone-temperature alarm",
+   "outcome": "Effective: peak temp back in spec",
+   "match_score": 8,
+   "matched_terms": [
+    "heater",
+    "reflow"
+   ]
+  },
+  {
+   "case_id": "PC-003",
+   "date": "2026-04-28",
+   "line": "L2",
+   "root_cause": "Reflow oven zone-3 thermocouple drift",
+   "capa_taken": "Recalibrate thermocouple, add weekly profile check",
+   "outcome": "Effective",
+   "match_score": 6,
+   "matched_terms": [
+    "reflow",
+    "thermocouple"
+   ]
+  }
+ ],
+ "hypotheses": {
+  "summary": "Line L3 experienced an increase in cold solder joint defects due to insufficient reflow temperatures. The root cause is low reflow profile temperatures in zone 4 and peak temperature dropping below specifications.",
+  "hypotheses": [
+   {
+    "title": "Low Reflow Temperature",
+    "root_cause": "Reflow oven zone 4 temperature and peak temperature dropping below the required thermal profile threshold causing incomplete solder reflow",
+    "supporting_factors": [
+     "reflow_zone4_temp_c <= 226.765",
+     "reflow_peak_temp_c <= 242.060"
+    ],
+    "confidence": 74,
+    "confidence_evidence": 74,
+    "confidence_llm": 95,
+    "confidence_breakdown": [
+     {
+      "name": "Effect size",
+      "points": 14.2,
+      "max": 20,
+      "note": "defect rate 20x higher than elsewhere"
+     },
+     {
+      "name": "Statistical strength",
+      "points": 4.3,
+      "max": 15,
+      "note": "p-value 3.1e-09"
+     },
+     {
+      "name": "Sample support",
+      "points": 6.5,
+      "max": 10,
+      "note": "42 defects in the suspect group"
+     },
+     {
+      "name": "Robustness",
+      "points": 20.0,
+      "max": 20,
+      "note": "survived 8 of 8 confounder checks"
+     },
+     {
+      "name": "Coverage",
+      "points": 23.9,
+      "max": 25,
+      "note": "explains 95% of the 44 defects of this type"
+     },
+     {
+      "name": "Corroboration",
+      "points": 5.0,
+      "max": 10,
+      "note": "single factor family; similar past case with the same mechanism"
+     }
+    ],
+    "coverage": 0.955,
+    "confidence_reasoning": "Both reflow temperature factors survived multiple confounder checks with high relative risk and very low p-values.",
+    "evidence": [
+     "reflow_zone4_temp_c <= 226.765 showed a relative risk of 19.74 (p = 3.06e-09) and reflow_peak_temp_c <= 242.060 showed a relative risk of 12.97 (p = 2.34e-08)."
+    ],
+    "evidence_table": [
+     {
+      "condition": "reflow_zone4_temp_c <= 226.765",
+      "boards": 1344,
+      "defects": 42,
+      "rate_in_group": 0.0312,
+      "rate_elsewhere": 0.0015,
+      "relative_risk": 19.74,
+      "p_value": 3.06e-09,
+      "robustness": "robust"
+     },
+     {
+      "condition": "reflow_peak_temp_c <= 242.060",
+      "boards": 1352,
+      "defects": 41,
+      "rate_in_group": 0.0303,
+      "rate_elsewhere": 0.0022,
+      "relative_risk": 12.97,
+      "p_value": 2.34e-08,
+      "robustness": "robust"
+     }
+    ],
+    "validation_step": "Measure actual board temperatures using a thermal profiler to verify zone 4 and peak temperatures against the process specification.",
+    "similar_past_case": "PC-007",
+    "rank": 1
+   }
+  ],
+  "ruled_out": [
+   {
+    "factor": "batch_id == 'B-011'",
+    "reason": "Effect disappears when controlling for reflow zone 4 and peak temperatures, indicating it is a confounding factor rather than a root cause."
+   },
+   {
+    "factor": "supplier_id == 'S1'",
+    "reason": "Effect disappears when controlling for reflow zone 4 and peak temperatures, indicating it is a confounding factor rather than a root cause."
+   }
+  ],
+  "needs_human_review": false
+ },
+ "capa": {
+  "plan_summary": "Execute containment and corrective actions on line L3 reflow oven zone 4 to resolve low temperature issues causing cold solder joints.",
+  "actions": [
+   {
+    "ticket_id": "PRD-1016",
+    "type": "containment",
+    "description": "Halt line L3 and inspect all boards processed since the last verified thermal profile for cold solder joints.",
+    "owner_team": "Production",
+    "system": "MES change request",
+    "priority": "P1",
+    "rationale": "Prevent further defective boards with reflow_zone4_temp_c <= 226.765 from reaching downstream processes.",
+    "notify_message": "Stop line L3 immediately and quarantine unverified boards for inspection.",
+    "status": "PENDING_APPROVAL"
+   },
+   {
+    "ticket_id": "MNT-1016",
+    "type": "corrective",
+    "description": "Replace the malfunctioning heater element in reflow oven zone 4 on line L3, reusing successful CAPA from past case PC-007.",
+    "owner_team": "Maintenance",
+    "system": "CMMS work order",
+    "priority": "P1",
+    "rationale": "Evidence shows reflow_zone4_temp_c <= 226.765 and reflow_peak_temp_c <= 242.060; replacing the heater directly addresses the root cause identified in PC-007.",
+    "notify_message": "Replace heater element in reflow oven zone 4 on line L3 today.",
+    "status": "PENDING_APPROVAL"
+   },
+   {
+    "ticket_id": "MNT-1017",
+    "type": "corrective",
+    "description": "Recalibrate the thermocouples in reflow oven zone 4 and verify peak temperature reaches above 242.060C using a thermal profiler.",
+    "owner_team": "Maintenance",
+    "system": "CMMS work order",
+    "priority": "P1",
+    "rationale": "Ensures the temperature recovery meets the required thermal profile threshold.",
+    "notify_message": "Perform thermocouple recalibration and thermal profiling on line L3.",
+    "status": "PENDING_APPROVAL"
+   },
+   {
+    "ticket_id": "QMS-1016",
+    "type": "preventive",
+    "description": "Add an automated zone-temperature alarm to the reflow oven on line L3 to alert technicians when zone 4 drops below the thermal threshold.",
+    "owner_team": "Quality",
+    "system": "QMS non-conformance (NCR/8D)",
+    "priority": "P2",
+    "rationale": "Prevents recurrence of undetected temperature drops matching past case PC-007 recommendations.",
+    "notify_message": "Implement zone-temperature alarm for line L3 reflow oven this week.",
+    "status": "PENDING_APPROVAL"
+   }
+  ],
+  "success_metric": {
+   "defect_type": "COLD_SOLDER_JOINT",
+   "scope": "L3",
+   "target_rate": 0.01,
+   "check_after_days": 7
+  },
+  "requires_human_approval": true
+ },
+ "engines": {
+  "hypothesis": "gemini-flash-lite-latest (cached)",
+  "capa": "gemini-flash-lite-latest (cached)"
+ },
+ "guardrail_issues": [],
+ "trace": [
+  {
+   "agent": "Triage",
+   "seconds": 0.03,
+   "result": "2 case(s) opened: COLD_SOLDER_JOINT@L3, SOLDER_BRIDGING@L2"
+  },
+  {
+   "agent": "Evidence",
+   "seconds": 0.82,
+   "result": "4 suspects ranked; 2 robust, 2 confounded"
+  },
+  {
+   "agent": "Memory",
+   "seconds": 0.0,
+   "result": "2 similar past case(s): PC-007, PC-003"
+  },
+  {
+   "agent": "Hypothesis",
+   "seconds": 0.02,
+   "result": "1 hypothesis(es); top confidence 74 [gemini-flash-lite-latest (cached)]"
+  },
+  {
+   "agent": "CAPA",
+   "seconds": 0.01,
+   "result": "4 action(s) drafted, all pending approval [gemini-flash-lite-latest (cached)]"
+  }
+ ]
+}

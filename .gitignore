@@ -1,0 +1,10 @@
+# secrets: never commit these
+.env
+.streamlit/secrets.toml
+
+# per-visitor runtime state
+data/sessions/
+__pycache__/
+*.pyc
+
+# NOTE: cache/ and reports/ ARE committed on purpose: they hold the recorded demo answers
